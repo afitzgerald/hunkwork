@@ -1,0 +1,17 @@
+{
+  "name": "@afitzgerald/hunkwork-web",
+  "version": "0.1.0",
+  "description": "Parse, search, highlight, and render unified diffs in the browser",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./patch.css": "./src/patch.css",
+    "./comparison.css": "./src/comparison.css"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "preview": "node preview/server.mjs"
+  },
+  "files": ["src"]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunkwork preview</title>
+  <link rel="stylesheet" href="/src/patch.css">
+  <link rel="stylesheet" href="/preview.css">
+  <script type="module" src="/preview.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>Hunkwork</h1>
+    <label><input type="checkbox" id="split" checked> Split</label>
+    <label><input type="checkbox" id="wrap" checked> Wrap</label>
+    <label><input type="checkbox" id="syntax" checked> Syntax</label>
+    <label><input type="checkbox" id="spaces"> Hide whitespace</label>
+    <label><input type="checkbox" id="review"> Track viewed files</label>
+    <label class="zoom">Code size <input type="range" id="size" min="9" max="24" value="13"></label>
+  </header>
+  <main>
+    <nav aria-label="Changed files"><h2>Changed files</h2><ol id="files"></ol></nav>
+    <section class="content" aria-label="Selected file">
+      <header class="file-heading">
+        <h2 id="path">Loading…</h2>
+        <div class="stepper">
+          <button id="previous">Previous file</button>
+          <button id="next">Next file</button>
+        </div>
+      </header>
+      <form id="find" role="search">
+        <label for="query">Find in changes</label>
+        <input id="query" type="search">
+        <button type="submit" data-direction="previous">Find previous</button>
+        <button type="submit">Find next</button>
+        <output id="matches" aria-live="polite"></output>
+      </form>
+      <div id="patch"></div>
+      <p id="progress" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
