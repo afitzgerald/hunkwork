@@ -46,3 +46,31 @@ before/after previews.
 
 Package from a local checkout with `cargo package` in `rust/` or `npm pack` in
 `web/`. The packages don't need to be installed together.
+
+## GitHub releases
+
+To use a release, pin the same tag in either package:
+
+```toml
+# Cargo.toml
+hunkwork = { git = "https://github.com/afitzgerald/hunkwork.git", tag = "v0.1.0" }
+```
+
+```sh
+npm install https://github.com/afitzgerald/hunkwork/releases/download/v0.1.0/afitzgerald-hunkwork-web-0.1.0.tgz
+```
+
+After pushing the release commit to `main`, run this from a clean checkout with
+Rust, Node, and an authenticated GitHub CLI:
+
+```sh
+node scripts/release.mjs --dry-run  # test and package locally, even before committing
+node scripts/release.mjs            # test, create the tag and release, and attach the npm tarball
+```
+
+The tag comes from the matching versions in `rust/Cargo.toml` and `web/package.json`.
+For subsequent patch releases, run `node scripts/release.mjs --bump-patch` to
+increment both versions together (`0.1.0` → `0.1.1`). Commit and push the two
+manifests, then run the release command again. The script checks that the local
+commit matches GitHub's `main`. If tagging succeeds but creating the release fails,
+rerun from the same commit. The script does not publish to crates.io or npm.
