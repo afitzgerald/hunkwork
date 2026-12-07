@@ -46,6 +46,10 @@ and install the resulting tarball.
   descriptor plus `path` and returns text from the new side.
 - `createDiffStream`, `patchColumns`, and `contextColumns`: window a multi-file view
   and size its code columns. The host owns the scroll container and file headers.
+  Each stream item supplies its content with `render()`, which returns markup, or with
+  `mount(node)`, which renders into the node itself (for example a Vue or React root)
+  and may return a cleanup function. The stream runs the cleanup before it refills
+  or drops the node. `fillItem(node, item)` applies the same rule.
 - `fileOrder`, `fileTreeRows`, and `filesConflictingWithBase`: organize changed files.
 - `stepFile`: follow display order or pass a `Set` of viewed paths to skip and wrap.
 - `renderComparison` (`comparison.css`): before/after views for Markdown and raster
