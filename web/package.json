@@ -1,6 +1,6 @@
 {
   "name": "@afitzgerald/hunkwork-web",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Parse, search, highlight, and render unified diffs in the browser",
   "type": "module",
   "license": "MIT",

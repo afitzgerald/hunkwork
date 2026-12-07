@@ -53,11 +53,11 @@ To use a release, pin the same tag in either package:
 
 ```toml
 # Cargo.toml
-hunkwork = { git = "https://github.com/afitzgerald/hunkwork.git", tag = "v0.1.0" }
+hunkwork = { git = "https://github.com/afitzgerald/hunkwork.git", tag = "v0.2.0" }
 ```
 
 ```sh
-npm install https://github.com/afitzgerald/hunkwork/releases/download/v0.1.0/afitzgerald-hunkwork-web-0.1.0.tgz
+npm install https://github.com/afitzgerald/hunkwork/releases/download/v0.2.0/afitzgerald-hunkwork-web-0.2.0.tgz
 ```
 
 After pushing the release commit to `main`, run this from a clean checkout with
